@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="kit.meta.title">Milli Kit | ミリプロ推し活ツール集</title>
-<meta name="description" content="Milli Kit（ミリキット）はミリプロファンのための推し活ツール集。第一弾 Milli Linker では推し・ファンネーム・神回を1枚の名刺にまとめ、Xで共有できます。" data-i18n-desc="kit.meta.desc">
+<meta name="description" content="Milli Kit（ミリキット）はミリプロファンのための推し活ツール集。Milli Linkerの名刺とMilliProf Makerのプロフィール画像で、推しへの好きを1枚に。" data-i18n-desc="kit.meta.desc">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Milli Kit">
 <meta property="og:title" content="Milli Kit | ミリプロ推し活ツール集" data-i18n-desc="kit.meta.ogTitle">
-<meta property="og:description" content="推し活をもっと可愛く、もっと便利に。Milli Linkerで推しへの愛を1枚に。" data-i18n-desc="kit.meta.ogDesc">
+<meta property="og:description" content="推し活をもっと可愛く、もっと便利に。Milli LinkerとMilliProf Makerで推しへの愛を1枚に。" data-i18n-desc="kit.meta.ogDesc">
 <meta property="og:image" content="https://milli-kit.pages.dev/images/ogp-kit.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -98,6 +98,7 @@
     <a href="#tools" data-i18n="kit.nav.toolsList">ツール一覧</a>
     <a href="#about" data-i18n="kit.nav.about">このサイトについて</a>
     <a href="linker/">Milli Linker</a>
+    <a href="profile/">MilliProf Maker</a>
     <a href="https://milli-orbis-portal.pages.dev/" target="_blank" rel="noopener">Milli Orbis</a>
     <a href="https://milli-unishare.pages.dev/" target="_blank" rel="noopener">Milli Unishare</a>
     <a href="https://milli-games.pages.dev/" target="_blank" rel="noopener">Milli Games</a>
@@ -117,9 +118,10 @@
     <div class="hero-inner">
       <p class="hero-eyebrow"><svg width="16" height="16" aria-hidden="true"><use href="#icon-spark"/></svg> <span data-i18n="kit.hero.eyebrow">あなたの推し活を彩る</span></p>
       <h1 class="hero-title" data-i18n="kit.hero.titleHtml" data-i18n-html>好きを、<br><span class="hero-accent">1枚に。</span></h1>
-      <p class="hero-sub" data-i18n="kit.hero.subHtml" data-i18n-html>Milli Kitは、ミリプロファンのための推し活ツール集。<br>第一弾 <strong>Milli Linker</strong> で、推し・ファンネーム・神回を1枚の名刺にまとめてXで共有しよう。</p>
+      <p class="hero-sub" data-i18n="kit.hero.subHtml" data-i18n-html>Milli Kitは、ミリプロファンのための推し活ツール集。<br><strong>Milli Linker</strong> の名刺、<strong>MilliProf Maker</strong> のプロフィール画像で、推しへの好きをかたちにしよう。</p>
       <div class="hero-actions">
         <a href="linker/" class="btn btn-primary"><span data-i18n="kit.hero.openLinker">Milli Linker を開く</span> <svg width="16" height="16" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
+        <a href="profile/" class="btn btn-ghost"><span data-i18n="kit.hero.openProfile">MilliProf Maker を開く</span> <svg width="16" height="16" aria-hidden="true"><use href="#icon-chevron"/></svg></a>
         <a href="#tools" class="btn btn-ghost" data-i18n="kit.hero.viewTools">ツール一覧を見る</a>
       </div>
       <div class="hero-meta">
@@ -166,7 +168,7 @@
         <ul class="about-list">
           <li><svg width="14" height="14" aria-hidden="true"><use href="#icon-link"/></svg> <span data-i18n="kit.about.item1">ログインはMilli Orbisアカウント（Firebase Authentication）を共用。 Orbisでログイン済みならそのまま使えます。</span></li>
           <li><svg width="14" height="14" aria-hidden="true"><use href="#icon-cursor"/></svg> <span data-i18n="kit.about.item2">カーソルはお好みの推しカラーに変更できます。選択はこのサイト内でのみ反映されます。</span></li>
-          <li><svg width="14" height="14" aria-hidden="true"><use href="#icon-spark"/></svg> <span data-i18n="kit.about.item3">第一弾はMilli Linker。名刺1枚で自己紹介が完結し、Xに貼ると名刺が大きく表示されます。</span></li>
+          <li><svg width="14" height="14" aria-hidden="true"><use href="#icon-spark"/></svg> <span data-i18n="kit.about.item3">Milli Linkerは名刺、MilliProf Makerはファンプロフィール画像。どちらもログインなしで使え、Xにそのまま共有できます。</span></li>
         </ul>
         <p class="about-note" data-i18n="kit.about.note">掲載しているタレント情報・画像は、ミリプロ公式サイト等の公開情報に基づいています。メンカラーはファン間の慣習色です。</p>
       </div>
@@ -186,7 +188,7 @@
     <button class="acct-close" data-close="acctModal" aria-label="閉じる" data-i18n-aria="kit.account.close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h3 class="acct-title"><svg width="18" height="18" aria-hidden="true"><use href="#icon-link"/></svg> <span data-i18n="kit.account.title">Milli Orbisアカウント連携</span></h3>
     <div class="acct-body">
-      <p class="acct-hint" data-i18n="kit.account.hint">Milli Orbisアカウントでログインすると、Milli Linkerや他サービスとアカウントを共有できます。未ログインでも閲覧は可能です。</p>
+      <p class="acct-hint" data-i18n="kit.account.hint">Milli Orbisアカウントでログインすると、Milli LinkerのデータをMilliProf Makerに読み込めます。未ログインでも閲覧は可能です。</p>
       <div id="mp-account-guest">
         <div class="acct-row">
           <button type="button" onclick="mpOpenLogin()" data-i18n="kit.account.login">ログイン</button>
@@ -319,5 +321,6 @@
 <script src="scripts/i18n.js"></script>
 <script src="scripts/cursor.js"></script>
 <script src="kit.js"></script>
+<script src="sw-register.js"></script>
 </body>
 </html>

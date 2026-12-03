@@ -16,6 +16,34 @@ const KIT_SERVICES = [
     pills: ["X共有", "OGP名刺", "神回リンク"]
   },
   {
+    id: "profile",
+    title: "MilliProf Maker",
+    tag: "推し活ツール #2",
+    desc: "推しとファンネームで作るファンプロフィール画像。ログイン不要、1分で完成。",
+    href: "profile/",
+    cta: "開く",
+    featured: true,
+    isNew: true,
+    icon: "profile",
+    thumb: "images/rogo/milliprof-maker-rogo.svg",
+    logo: "images/icon/milli-kit-icon.png",
+    pills: ["プロフィール画像", "ログイン不要", "PNG保存"]
+  },
+  {
+    id: "display",
+    title: "Milli Displayer",
+    tag: "推し活ツール #3（準備中）",
+    desc: "推し色の置き時計スマートディスプレイ。ホーム追加で毎日使える。",
+    href: "#",
+    cta: "準備中",
+    featured: false,
+    soon: true,
+    icon: "display",
+    thumb: "images/rogo/milli-kit-rogo.png",
+    logo: "images/icon/milli-kit-icon.png",
+    pills: ["置き時計", "常時点灯", "推し色"]
+  },
+  {
     id: "orbis",
     title: "Milli Orbis",
     tag: "非公式ポータル",
@@ -266,13 +294,16 @@ function renderCards(list, grid){
   grid.innerHTML = "";
   list.forEach(s=>{
     const card = document.createElement("article");
-    card.className = "tool-card"+(s.featured?" featured":"");
+    card.className = "tool-card"+(s.featured?" featured":"")+(s.isNew?" is-new":"")+(s.soon?" is-soon":"");
     const externalAttr = s.external ? `target="_blank" rel="noopener"` : "";
     const externalIcon = s.external ? `<svg width="12" height="12" aria-hidden="true"><use href="#icon-external"/></svg>` : `<svg width="14" height="14" aria-hidden="true"><use href="#icon-chevron"/></svg>`;
     var tag=getServiceField(s.id,"tag",s.tag);
     var desc=getServiceField(s.id,"desc",s.desc);
     var cta=getServiceField(s.id,"cta",s.cta);
     var pills=getServiceField(s.id,"pills",s.pills);
+    const actionHtml = s.soon
+      ? `<span class="btn btn-ghost btn-disabled" aria-disabled="true">${escapeHtml(cta)}</span>`
+      : `<a href="${s.href}" ${externalAttr} class="btn ${s.featured?"btn-primary":"btn-ghost"}">${escapeHtml(cta)} ${externalIcon}</a>`;
     card.innerHTML = `
       <div class="tool-head">
         <span class="tool-icon large" aria-hidden="true">${iconForService(s)}</span>
@@ -287,7 +318,7 @@ function renderCards(list, grid){
         <div class="tool-meta">${pills.map(p=> `<span class="tool-pill">${escapeHtml(p)}</span>`).join("")}</div>
       </div>
       <div class="tool-actions">
-        <a href="${s.href}" ${externalAttr} class="btn ${s.featured?"btn-primary":"btn-ghost"}">${escapeHtml(cta)} ${externalIcon}</a>
+        ${actionHtml}
       </div>
     `;
     grid.appendChild(card);
@@ -306,6 +337,8 @@ function initLauncher(){
 function iconForService(s, small){
   if(s.logo) return `<img src="${s.logo}" alt="" width="${small?28:32}" height="${small?28:32}" style="width:${small?28:32}px;height:${small?28:32}px;object-fit:contain;border-radius:8px;background:#fff;border:1px solid var(--border)">`;
   if(s.id==="linker") return `<svg width="${small?22:24}" height="${small?22:24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#icon-link"/></svg>`;
+  if(s.id==="profile") return `<svg width="${small?22:24}" height="${small?22:24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2a3.6 3.6 0 0 1 6.4 0M14.5 10h4M14.5 13.5h3"/></svg>`;
+  if(s.id==="display") return `<svg width="${small?22:24}" height="${small?22:24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/><path d="M9 3h6"/></svg>`;
   if(s.id==="orbis") return `<svg width="${small?22:24}" height="${small?22:24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M8 12a4 4 0 0 1 8 0"/><path d="M12 8v8"/></svg>`;
   if(s.id==="unishare") return `<svg width="${small?22:24}" height="${small?22:24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="10" rx="3"/><path d="M10 10l5 2-5 2z" fill="currentColor" stroke="none"/></svg>`;
   if(s.id==="games") return `<svg width="${small?22:24}" height="${small?22:24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="7" width="16" height="10" rx="3"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/><path d="M15 11.5h2M16 10.5v2"/></svg>`;

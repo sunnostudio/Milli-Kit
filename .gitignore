@@ -16,3 +16,10 @@ npm-debug.log*
 dist/
 server/fonts/
 server/fonts
+
+# Local reference material (not shipped / not redistributed)
+案/
+Screenshot 2026-*.png
+
+# Internal planning docs (not published)
+企画書*

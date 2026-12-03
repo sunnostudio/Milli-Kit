@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MilliProf Maker | 推し活プロフィール画像 | Milli Kit</title>
+<meta name="description" content="推しとファンネームで作る、Milli Kitオリジナルのファンプロフィール画像ジェネレーター。ログイン不要、1分で完成。PNGで保存してXに投稿できます。">
+<link rel="canonical" href="https://milli-kit.pages.dev/profile/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Milli Kit">
+<meta property="og:title" content="MilliProf Maker | 推し活プロフィール画像">
+<meta property="og:description" content="推しとファンネームで作るファンプロフィール画像。ログイン不要、1分で完成。PNGで保存してXに投稿できます。">
+<meta property="og:url" content="https://milli-kit.pages.dev/profile/">
+<meta property="og:image" content="https://milli-kit.pages.dev/images/rogo/milliprof-maker-rogo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d39700" id="themeColor">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../images/icon/apple-touch-icon.png" sizes="180x180">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+<header class="site-head">
+  <a class="back-link" href="../" aria-label="Milli Kit トップへ戻る">
+    <span class="back-arrow" aria-hidden="true">‹</span><span class="back-label">Milli Kit</span>
+  </a>
+  <div class="brand">
+    <span class="brand-kicker">Milli Kit #2</span>
+    <h1>MilliProf Maker</h1>
+  </div>
+  <button type="button" class="head-save" id="headSave">PNGを保存</button>
+</header>
+
+<main class="layout">
+
+  <!-- ================= 編集 ================= -->
+  <section class="editor" aria-label="プロフィール編集">
+
+    <div class="intro-card">
+      <div class="intro-mark" aria-hidden="true">✦</div>
+      <div>
+        <p class="intro-title">推しを選んで、埋めるだけ。</p>
+        <p class="intro-text">入力内容はこの端末の中だけで画像になります。ログインは不要です。仕上がりは右のプレビューで確認できます。</p>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>テンプレート</h2>
+        <span class="panel-badge">小出し追加中</span>
+      </div>
+      <div class="talent-chips" id="talentChips" role="radiogroup" aria-label="テンプレート選択"></div>
+      <p class="coming-soon" id="comingSoon"></p>
+    </section>
+
+    <form id="profileForm" autocomplete="off">
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>あなたのこと</h2>
+          <span class="panel-step">01</span>
+        </div>
+
+        <div class="field">
+          <label for="fieldName">名前 <span class="optional">空欄でもOK</span></label>
+          <input id="fieldName" type="text" data-field="name" maxlength="24" placeholder="例：みりたろ" autocomplete="nickname">
+        </div>
+
+        <div class="field">
+          <label for="fieldHandle">X ID</label>
+          <div class="input-prefix">
+            <span id="handlePrefix" aria-hidden="true">@</span>
+            <input id="fieldHandle" type="text" data-field="handle" maxlength="100" placeholder="your_id / URL" autocapitalize="off" spellcheck="false">
+          </div>
+          <p class="field-note">URLでもOK。入力するとカードに @ID として表示されます。</p>
+        </div>
+
+        <div class="field">
+          <label>写真 <span class="optional">任意</span></label>
+          <div class="photo-row">
+            <button type="button" class="btn photo-btn" id="photoBtn">写真を選ぶ</button>
+            <button type="button" class="btn-text" id="photoClear" hidden>削除</button>
+            <span class="photo-name" id="photoName">未選択</span>
+          </div>
+          <p class="field-note">推しのぬい写真、ファンアート、自分のアイコンなど。画像はサーバーに送信されません（下書き保存の対象外です）。</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>推しのこと</h2>
+          <span class="panel-step">02</span>
+        </div>
+
+        <div class="field">
+          <label for="fieldHistory">推し歴</label>
+          <input id="fieldHistory" type="text" data-field="history" maxlength="20" list="historyList" placeholder="例：1年未満">
+          <datalist id="historyList"></datalist>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="fieldFanName">ファンネーム</label>
+            <input id="fieldFanName" type="text" data-field="fanName" maxlength="20" placeholder="らっ子">
+          </div>
+          <div class="field">
+            <label for="fieldFanMark">ファンマーク</label>
+            <input id="fieldFanMark" type="text" data-field="fanMark" maxlength="8" placeholder="🦦💛">
+          </div>
+        </div>
+        <p class="field-note">テンプレートに合わせて自動入力されます。自由に変更できます。</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>好きなもの</h2>
+          <span class="panel-step">03</span>
+        </div>
+
+        <div class="field">
+          <label for="fieldStream">好きな配信・動画</label>
+          <input id="fieldStream" type="text" data-field="stream" maxlength="46" placeholder="例：初配信 / 歌枠 / ホラゲー">
+        </div>
+
+        <div class="field">
+          <label for="fieldSong">好きな曲</label>
+          <input id="fieldSong" type="text" data-field="song" maxlength="46" placeholder="例：オリ曲『◯◯』 / 歌みた">
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>推しへのメッセージ</h2>
+          <span class="panel-step">04</span>
+        </div>
+        <div class="field">
+          <label for="fieldMessage">推しのここが好き</label>
+          <textarea id="fieldMessage" data-field="message" maxlength="140" rows="4" placeholder="例：いつも元気をくれるところ。落ち込んだ日に配信を見ると、また頑張ろうと思えます。"></textarea>
+          <div class="counter"><span id="messageCount">0</span> / 140</div>
+        </div>
+      </section>
+    </form>
+
+    <section class="panel linker-panel">
+      <div class="linker-copy">
+        <div class="linker-title"><span aria-hidden="true">↗</span> Milli Linkerから読み込む</div>
+        <p>ログインしていれば、名前・X・推し・推し歴・好きな曲・神回・ひとことを自動入力します。読み込んだあとで自由に編集できます。</p>
+        <p class="linker-status" id="linkerStatus" role="status"></p>
+      </div>
+      <button type="button" class="btn linker-btn" id="linkerBtn">読み込む</button>
+    </section>
+
+    <div class="editor-foot">
+      <button type="button" class="btn-text danger" id="resetBtn">入力をリセット</button>
+      <span>下書きはこの端末に自動保存されます。</span>
+    </div>
+  </section>
+
+  <!-- ================= プレビュー ================= -->
+  <aside class="preview-pane" aria-label="プレビュー">
+    <div class="preview-head">
+      <h2>プレビュー</h2>
+      <span>1080 × 1350 / PNG</span>
+    </div>
+
+    <div class="canvas-shell">
+      <canvas id="card" width="1080" height="1350" aria-label="プロフィールカードのプレビュー"></canvas>
+    </div>
+
+    <div class="preview-actions">
+      <button type="button" class="btn primary" id="saveBtn">PNGを保存</button>
+      <button type="button" class="btn" id="shareBtn">共有</button>
+      <button type="button" class="btn ghost" id="xBtn">Xで投稿</button>
+    </div>
+
+    <p class="preview-note">画像はサーバーに送信されません。Xに投稿するときは、保存したPNGを添付してください。</p>
+  </aside>
+</main>
+
+<footer class="page-foot">
+  <p>MilliProf Maker はファンが運営する非公式ツールです。ミリプロ公式とは一切関係ありません。</p>
+  <p>タレントの立ち絵・公式ロゴは使用していません。ファンネーム・ファンマークは公式プロフィール等の公開情報を参考にしています。</p>
+  <p><a href="../legal.html">利用規約</a>・<a href="../privacy.html">プライバシーポリシー</a></p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="photoInput" accept="image/*" hidden>
+
+<script src="../firebase-config.js"></script>
+<script src="templates.js"></script>
+<script src="profile.js"></script>
+<script src="../sw-register.js"></script>
+</body>
+</html>
