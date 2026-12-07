@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Milli Letter 年賀状メーカー | Milli Kit">
 <meta name="twitter:description" content="推しとつくる、2027年の年賀状。和モダンのテンプレートとスタンプで、スマホだけで完成。">
 <meta name="twitter:image" content="https://milli-kit.pages.dev/images/ogp-nengajo.jpg">
-<meta name="theme-color" content="#b5382e">
+<meta name="theme-color" content="#6d4ee0">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="../images/icon/apple-touch-icon.png" sizes="180x180">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,8 +36,8 @@
   <div class="ng-brand">
     <img class="ng-brand-mark" src="../images/rogo/milli-letter-rogo.svg" alt="" width="44" height="44">
     <div class="ng-brand-text">
-      <span class="ng-kicker">BRAND NEW YEARS 2027</span>
-      <h1>Milli Letter <small>年賀状メーカー</small></h1>
+      <span class="ng-kicker">MILLI KIT LIMITED TOOL — BRAND NEW YEARS 2027</span>
+      <h1>Milli Letter <small>年賀状メーカー</small><span class="ng-limited">期間限定</span></h1>
     </div>
   </div>
 
@@ -92,13 +92,13 @@
       <section class="ng-panel" data-panel="stamps">
         <div class="ng-panel-head"><h2>スタンプ</h2><span>タップで追加</span></div>
         <div class="ng-stamp-grid" id="stampGrid"></div>
-        <p class="ng-note">すべてこのツール用に描き起こしたオリジナルSVGです。</p>
+        <p class="ng-note">和のモチーフはこのツール用に描き起こしたオリジナルSVGです。Brand New Years と Milli Kit のロゴは、ロゴスタンプとしてそのまま置けます。</p>
       </section>
 
       <section class="ng-panel" data-panel="talent">
         <div class="ng-panel-head"><h2>推しを入れる</h2><span>Milli Orbis タレントイメージ</span></div>
         <div class="ng-talent-grid" id="talentGrid"></div>
-        <p class="ng-note">タレントイメージは Milli Orbis のものを使用しています（非公式）。追加後、円形や角丸のフレーム、拡大・位置調整ができます。</p>
+        <p class="ng-note">タレント名は Milli Orbis の表記に合わせています。タレントイメージは Milli Orbis のものを使用しています（非公式）。追加後、円形や角丸のフレーム、拡大・位置調整ができます。</p>
       </section>
 
       <section class="ng-panel" data-panel="text">
@@ -129,17 +129,32 @@
       </section>
 
       <section class="ng-panel" data-panel="address">
-        <div class="ng-panel-head"><h2>宛名（表面）</h2><span>任意</span></div>
-        <p class="ng-address-lead" id="addressLead">表面の宛名を入力します。入力内容は端末内の下書きにのみ保存され、サーバーには送信されません。</p>
+        <div class="ng-panel-head"><h2>宛名（表面）</h2><span>固定レイアウト</span></div>
+        <p class="ng-address-lead" id="addressLead">郵便はがきの様式に合わせ、郵便番号・住所・氏名を自動で配置します。入力内容は端末内の下書きにのみ保存され、サーバーには送信されません。</p>
         <div class="ng-address-form" id="addressForm">
-          <label class="ng-field"><span>郵便番号</span><input type="text" id="addrPostal" inputmode="numeric" maxlength="7" placeholder="1234567"></label>
-          <label class="ng-field"><span>お届け先</span><input type="text" id="addrTo" maxlength="40" placeholder="山田 太郎 様"></label>
-          <label class="ng-field"><span>住所</span><textarea id="addrAddress" rows="3" maxlength="120" placeholder="東京都〇〇区〇〇 1-2-3&#10;〇〇マンション 101"></textarea></label>
-          <label class="ng-field"><span>差出人</span><input type="text" id="addrFrom" maxlength="40" placeholder="Milli Kit ファン"></label>
-          <label class="ng-field"><span>差出人住所</span><textarea id="addrFromAddress" rows="2" maxlength="100" placeholder="東京都〇〇区〇〇 4-5-6"></textarea></label>
+          <fieldset class="ng-addr-block">
+            <legend><span>お届け先</span><small>必須</small></legend>
+            <label class="ng-field">
+              <span>郵便番号 <b class="ng-field-hint">7桁・ハイフン不要</b></span>
+              <span class="ng-postal-field"><span aria-hidden="true">〒</span><input type="text" id="addrPostal" inputmode="numeric" pattern="[0-9]{7}" maxlength="12" placeholder="1234567" autocomplete="postal-code" aria-describedby="addrPostalHint"></span>
+            </label>
+            <p class="ng-field-help" id="addrPostalHint">数字7桁で入力してください。</p>
+            <label class="ng-field"><span>お名前 <b class="ng-field-hint">敬称不要</b></span><input type="text" id="addrTo" maxlength="24" placeholder="山田 太郎" autocomplete="name"></label>
+            <p class="ng-field-help">「様」は自動で付きます。入力済みの「様」は重複しません。</p>
+            <label class="ng-field"><span>住所 1</span><input type="text" id="addrAddress1" maxlength="40" placeholder="東京都〇〇区〇〇 1-2-3" autocomplete="address-line1"></label>
+            <label class="ng-field"><span>住所 2 <b class="ng-field-hint">建物名など</b></span><input type="text" id="addrAddress2" maxlength="40" placeholder="〇〇マンション 101" autocomplete="address-line2"></label>
+          </fieldset>
+
+          <fieldset class="ng-addr-block">
+            <legend><span>差出人</span><small>任意</small></legend>
+            <label class="ng-field"><span>郵便番号</span><input type="text" id="addrFromPostal" inputmode="numeric" pattern="[0-9]{7}" maxlength="12" placeholder="1234567" autocomplete="postal-code"></label>
+            <label class="ng-field"><span>お名前</span><input type="text" id="addrFrom" maxlength="24" placeholder="Milli Kit ファン" autocomplete="name"></label>
+            <label class="ng-field"><span>住所 1</span><input type="text" id="addrFromAddress1" maxlength="40" placeholder="東京都〇〇区〇〇 4-5-6" autocomplete="address-line1"></label>
+            <label class="ng-field"><span>住所 2</span><input type="text" id="addrFromAddress2" maxlength="40" placeholder="〇〇ビル 2F" autocomplete="address-line2"></label>
+          </fieldset>
         </div>
-        <button type="button" class="ng-add-wide" id="switchOmoteBtn">表面を開いて入力する</button>
-        <p class="ng-note">宛名面は作らなくても大丈夫です。本名・住所などの個人情報の扱いに注意してください。</p>
+        <button type="button" class="ng-add-wide" id="switchOmoteBtn">表面を開いて確認する</button>
+        <p class="ng-note">宛名面はドラッグで動かせない固定レイアウトです。切手枠・郵便番号枠・差出人欄の位置は郵便はがきの一般的な形式に合わせています。本名・住所などの個人情報の扱いに注意してください。</p>
       </section>
     </div>
   </aside>

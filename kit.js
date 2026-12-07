@@ -16,35 +16,6 @@ const KIT_SERVICES = [
     pills: ["X共有", "OGP名刺", "神回リンク"]
   },
   {
-    id: "profile",
-    title: "MilliProf Maker",
-    tag: "推し活ツール #2",
-    desc: "推しとファンネームで作るファンプロフィール画像。ログイン不要、1分で完成。",
-    href: "profile/",
-    cta: "開く",
-    featured: true,
-    isNew: true,
-    icon: "profile",
-    thumb: "images/rogo/milliprof-maker-rogo.svg",
-    logo: "images/icon/milli-kit-icon.png",
-    pills: ["プロフィール画像", "ログイン不要", "PNG保存"]
-  },
-  {
-    id: "nengajo",
-    title: "Milli Letter",
-    tag: "期間限定ツール #4 プレリリース",
-    desc: "推しと作る2027年の年賀状。和モダンのテンプレート、写真、スタンプ、QRコードでスマホだけで完成。",
-    href: "nengajo/",
-    cta: "開く",
-    featured: true,
-    limited: true,
-    badge: "期間限定",
-    icon: "nengajo",
-    thumb: "images/rogo/milli-letter-thumb.svg",
-    logo: "images/rogo/milli-letter-rogo.svg",
-    pills: ["年賀状", "PNG/PDF", "X/LINE共有"]
-  },
-  {
     id: "orbis",
     title: "Milli Orbis",
     tag: "非公式ポータル",

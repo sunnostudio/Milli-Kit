@@ -10,7 +10,7 @@
 
   const W = D.W;
   const H = D.H;
-  const DRAFT_KEY = "milli-nengajo-draft-v1";
+  const DRAFT_KEY = "milli-nengajo-draft-v2";
   const MAX_HISTORY = 40;
 
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -167,6 +167,7 @@
   }
 
   function buildStampUrl(stamp, colorName, pal) {
+    if (stamp && stamp.src) return stamp.src;
     const main = resolveColor(colorName, pal);
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
       stamp.svg
@@ -498,7 +499,7 @@
       let eff = size;
       let cols = [];
       let charAdv = eff * lineHeight + ls;
-      let colGap = eff * 1.12;
+      let colGap = eff * 1.6;
       const build = function (sz) {
         charAdv = sz * lineHeight + ls;
         const cap = Math.max(1, Math.floor(item.h / charAdv));
@@ -507,7 +508,7 @@
           if (!line.length) { cols.push([]); return; }
           for (let i = 0; i < line.length; i += cap) cols.push(line.slice(i, i + cap));
         });
-        colGap = sz * 1.12;
+        colGap = sz * 1.6;
       };
       build(eff);
       let guard = 0;
@@ -544,6 +545,7 @@
 
   function drawStampItem(g, item, pal) {
     g.save();
+    const meta = D.STAMP_MAP[item.stampId] || {};
     const key = stampKey(item, pal);
     const img = stampEls.get(key);
     if (!stampEls.has(key)) {
@@ -551,7 +553,19 @@
       if (p) p.catch(function () {});
     }
     if (img) {
-      const fit = Math.min(item.w / img.width, item.h / img.height);
+      const isLogo = !!meta.logo;
+      const pad = isLogo ? Math.max(5, Math.min(item.w, item.h) * 0.075) : 0;
+      if (isLogo) {
+        g.fillStyle = "#fffdf8";
+        roundRect(g, item.x, item.y, item.w, item.h, Math.min(item.w, item.h) * 0.08);
+        g.fill();
+        g.strokeStyle = hexToRgba(pal.ink, 0.08);
+        g.lineWidth = 1;
+        roundRect(g, item.x + 0.5, item.y + 0.5, item.w - 1, item.h - 1, Math.min(item.w, item.h) * 0.08);
+        g.stroke();
+      }
+      const boxW = item.w - pad * 2, boxH = item.h - pad * 2;
+      const fit = Math.min(boxW / img.width, boxH / img.height);
       const dw = img.width * fit, dh = img.height * fit;
       g.drawImage(img, item.x + (item.w - dw) / 2, item.y + (item.h - dh) / 2, dw, dh);
     } else {
@@ -887,7 +901,7 @@
     const S = state.displayScale || 1;
     const dash = 7 / S;
     ctx.save();
-    ctx.strokeStyle = "rgba(181,56,46,.33)";
+    ctx.strokeStyle = "rgba(124,98,232,.38)";
     ctx.lineWidth = Math.max(0.6, 1 / S);
     ctx.setLineDash([dash, dash]);
     const m = 42;
@@ -918,7 +932,7 @@
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(rad(item.rotation || 0));
-    ctx.strokeStyle = "rgba(181,56,46,.95)";
+    ctx.strokeStyle = "rgba(124,98,232,.95)";
     ctx.lineWidth = Math.max(1, 1.4 / S);
     ctx.strokeRect(-item.w / 2, -item.h / 2, item.w, item.h);
     ctx.beginPath();
@@ -938,7 +952,7 @@
     });
     ctx.beginPath();
     ctx.arc(0, -item.h / 2 - ro, hs, 0, Math.PI * 2);
-    ctx.fillStyle = "#b5382e";
+    ctx.fillStyle = "#7c62e8";
     ctx.fill();
     ctx.strokeStyle = "#fffdf8";
     ctx.lineWidth = Math.max(0.8, 1 / S);
@@ -950,7 +964,7 @@
     if (!state.snapLines.length) return;
     const S = state.displayScale || 1;
     ctx.save();
-    ctx.strokeStyle = "rgba(181,56,46,.8)";
+    ctx.strokeStyle = "rgba(124,98,232,.8)";
     ctx.lineWidth = Math.max(0.6, 1 / S);
     ctx.setLineDash([5 / S, 4 / S]);
     state.snapLines.forEach(function (line) {
@@ -1148,11 +1162,15 @@
   }
 
   function buildLayers() {
-    const items = currentCard().items;
+    const items = currentCard().items.filter(function (it) { return !it.locked; });
     layerCount.textContent = String(items.length);
     layerList.innerHTML = "";
     if (!items.length) {
-      layerList.innerHTML = '<div class="ng-layer-empty">アイテムがありません。左のパネルから追加できます。</div>';
+      layerList.innerHTML = '<div class="ng-layer-empty">' +
+        (state.side === "omote"
+          ? "宛名は「宛名」パネルから入力します。スタンプや写真を足すと、ここに表示されます。"
+          : "アイテムがありません。左のパネルから追加できます。") +
+        "</div>";
       return;
     }
     for (let i = items.length - 1; i >= 0; i--) {
@@ -1229,7 +1247,7 @@
     });
     const customOn = item.autoColor === false && item.customColor;
     html += '<input type="color" class="ng-color-input" data-prop="customColor" value="' +
-      (customOn ? item.customColor : (item.color && item.color.charAt(0) === "#" ? item.color : "#b5382e")) +
+      (customOn ? item.customColor : (item.color && item.color.charAt(0) === "#" ? item.color : "#7c62e8")) +
       '" title="自由な色" aria-label="自由な色">';
     html += "</div>";
     return html;
@@ -1276,11 +1294,16 @@
     const pal = getPalette(currentCard().palette);
     if (!item) {
       selType.textContent = "アイテムを選択";
+      const omote = state.side === "omote";
       propsBody.innerHTML =
         '<div class="ng-empty-props">' +
-        "<b>つくりたい年賀状を選んでください</b>" +
-        "<p>左のパネルからテンプレートを選び、スタンプや推し画像を足せます。キャンバス上のアイテムをタップすると、ここで細かく調整できます。</p>" +
-        "<ul><li>ドラッグで移動</li><li>四隅でサイズ変更</li><li>上の丸で回転</li><li>選択中に Delete で削除</li></ul>" +
+        "<b>" + (omote ? "宛名は「宛名」パネルから入力します" : "つくりたい年賀状を選んでください") + "</b>" +
+        "<p>" + (omote
+          ? "切手枠・郵便番号・住所・氏名・差出人は郵便はがきの様式に合わせた固定レイアウトです。スタンプや推し画像だけを自由に追加できます。"
+          : "左のパネルからテンプレートを選び、スタンプや推し画像を足せます。キャンバス上のアイテムをタップすると、ここで細かく調整できます。") + "</p>" +
+        "<ul>" + (omote
+          ? "<li>宛名は「宛名」タブから入力</li><li>切手枠・郵便番号枠は動かせません</li><li>スタンプ・写真はドラッグで移動</li><li>選択中に Delete で削除</li>"
+          : "<li>ドラッグで移動</li><li>四隅でサイズ変更</li><li>上の丸で回転</li><li>選択中に Delete で削除</li>") + "</ul>" +
         '<div class="ng-prop-actions" style="margin-top:12px">' +
         '<button type="button" data-action="reset">最初からやり直す</button>' +
         "</div></div>";
@@ -1310,9 +1333,12 @@
         segField("align", item.align || "left", [["left", "左"], ["center", "中央"], ["right", "右"]])
       );
     } else if (item.type === "stamp") {
+      const stampMeta = D.STAMP_MAP[item.stampId] || {};
       html += propGroup("スタンプ",
-        '<div class="ng-prop-field"><span>種類</span><b style="font-size:13px">' + esc((D.STAMP_MAP[item.stampId] || {}).name || "") + "</b></div>" +
-        colorDots(item, pal)
+        '<div class="ng-prop-field"><span>種類</span><b style="font-size:13px">' + esc(stampMeta.name || "") + "</b></div>" +
+        (stampMeta.logo
+          ? '<p class="ng-mini-note">ロゴ画像のため色は変更できません。白いプレート付きで描画されます。</p>'
+          : colorDots(item, pal))
       );
     } else if (item.type === "seal") {
       html += propGroup("印",
@@ -1508,14 +1534,21 @@
     }), "テキストを追加しました");
   }
   function addStamp(stampId) {
+    const meta = D.STAMP_MAP[stampId] || {};
     const count = currentCard().items.filter(function (it) { return it.type === "stamp"; }).length;
+    const w = meta.w || 140;
+    const h = meta.h || 140;
+    const offset = (count % 4) * 24;
+    const baseX = state.side === "omote" ? 96 : (W - w) / 2;
+    const baseY = state.side === "omote" ? 396 : 410;
     const item = D.stamp(stampId, {
-      x: 96 + (count % 4) * 32, y: 700 - (count % 3) * 30,
-      w: 140, h: 140, color: "accent"
+      x: Math.round(clamp(baseX + offset, 40, W - w - 40)),
+      y: Math.round(clamp(baseY + (count % 3) * 28, 80, H - h - 80)),
+      w: w, h: h, color: "accent"
     });
     const p = getPalette(currentCard().palette);
     ensureStamp(stampId, item.color, p).catch(function () {});
-    addItem(item, (D.STAMP_MAP[stampId] || {}).name + "を追加しました");
+    addItem(item, (meta.name || "スタンプ") + "を追加しました");
   }
   function addTalent(memberId) {
     const member = D.MEMBERS.filter(function (m) { return m.id === memberId; })[0];
@@ -1621,8 +1654,10 @@
   }
 
   function applyTemplate(id) {
+    const keepAddress = state.side === "omote" ? readAddressData() : null;
     const next = state.side === "ura" ? D.makeBack(id) : D.makeOmote(id);
     state.cards[state.side] = next;
+    if (keepAddress) writeAddressData(keepAddress);
     state.selectedId = null;
     pushHistory();
     buildTemplates();
@@ -1666,50 +1701,128 @@
     }
     return null;
   }
-  function syncAddressForm() {
+  function digitsOf(value) {
+    return String(value == null ? "" : value).replace(/\D/g, "");
+  }
+  function postalDisplay(value) {
+    const d = digitsOf(value).slice(0, 7);
+    if (!d) return "";
+    return "〒" + (d.length > 3 ? d.slice(0, 3) + "-" + d.slice(3) : d);
+  }
+  function withoutHonorific(value) {
+    return String(value == null ? "" : value)
+      .replace(/(\s*(様|さま|殿|御中)\s*)+$/g, "")
+      .trim();
+  }
+  function splitAddress(value) {
+    const lines = String(value == null ? "" : value).split("\n");
+    return [String(lines[0] || "").trim(), String(lines.slice(1).join(" ") || "").trim()];
+  }
+  function readAddressData() {
     const postal = postalFrame();
-    const checks = [
-      ["#addrPostal", postal ? postal.value : ""],
-      ["#addrTo", (omoteItem("omote-to") || {}).text || ""],
-      ["#addrAddress", (omoteItem("omote-address") || {}).text || ""],
-      ["#addrFrom", (omoteItem("omote-from") || {}).text || ""],
-      ["#addrFromAddress", (omoteItem("omote-from-address") || {}).text || ""]
-    ];
-    checks.forEach(function (pair) {
-      const el = $(pair[0]);
-      if (el && document.activeElement !== el) el.value = pair[1];
+    const to = omoteItem("omote-to");
+    const address = omoteItem("omote-address");
+    const fromPostal = omoteItem("omote-from-postal");
+    const fromAddress = omoteItem("omote-from-address");
+    const from = omoteItem("omote-from");
+    const toLines = splitAddress(address && address.text);
+    const fromLines = splitAddress(fromAddress && fromAddress.text);
+    return {
+      toPostal: digitsOf(postal && postal.value).slice(0, 7),
+      toName: withoutHonorific(to && to.text),
+      toAddress1: toLines[0],
+      toAddress2: toLines[1],
+      fromPostal: digitsOf(fromPostal && fromPostal.text).slice(0, 7),
+      fromName: String((from && from.text) || "").trim(),
+      fromAddress1: fromLines[0],
+      fromAddress2: fromLines[1]
+    };
+  }
+  function writeAddressData(data) {
+    const postal = postalFrame();
+    if (postal) postal.value = digitsOf(data.toPostal).slice(0, 7);
+    const to = omoteItem("omote-to");
+    if (to) {
+      const name = withoutHonorific(data.toName);
+      to.text = name ? name + " 様" : "";
+    }
+    const address = omoteItem("omote-address");
+    if (address) {
+      address.text = [data.toAddress1, data.toAddress2]
+        .map(function (s) { return String(s || "").trim(); })
+        .filter(Boolean).join("\n");
+    }
+    const fromPostal = omoteItem("omote-from-postal");
+    if (fromPostal) fromPostal.text = postalDisplay(data.fromPostal);
+    const fromAddress = omoteItem("omote-from-address");
+    if (fromAddress) {
+      fromAddress.text = [data.fromAddress1, data.fromAddress2]
+        .map(function (s) { return String(s || "").trim(); })
+        .filter(Boolean).join("\n");
+    }
+    const from = omoteItem("omote-from");
+    if (from) from.text = String(data.fromName || "").trim();
+  }
+  function syncAddressForm() {
+    const data = readAddressData();
+    const values = {
+      "#addrPostal": data.toPostal,
+      "#addrTo": data.toName,
+      "#addrAddress1": data.toAddress1,
+      "#addrAddress2": data.toAddress2,
+      "#addrFromPostal": data.fromPostal,
+      "#addrFrom": data.fromName,
+      "#addrFromAddress1": data.fromAddress1,
+      "#addrFromAddress2": data.fromAddress2
+    };
+    Object.keys(values).forEach(function (sel) {
+      const el = $(sel);
+      if (el && document.activeElement !== el) el.value = values[sel];
     });
   }
   function bindAddressForm() {
-    const map = [
-      ["#addrTo", "omote-to"],
-      ["#addrAddress", "omote-address"],
-      ["#addrFrom", "omote-from"],
-      ["#addrFromAddress", "omote-from-address"]
-    ];
-    map.forEach(function (pair) {
-      const el = $(pair[0]);
-      if (!el) return;
-      el.addEventListener("input", function () {
-        const item = omoteItem(pair[1]);
-        if (!item) return;
-        item.text = el.value;
-        paintCanvas();
-        markSaved();
-        queueHistory();
+    const form = $("#addressForm");
+    if (!form) return;
+    const collect = function () {
+      return {
+        toPostal: ($("#addrPostal") || {}).value,
+        toName: ($("#addrTo") || {}).value,
+        toAddress1: ($("#addrAddress1") || {}).value,
+        toAddress2: ($("#addrAddress2") || {}).value,
+        fromPostal: ($("#addrFromPostal") || {}).value,
+        fromName: ($("#addrFrom") || {}).value,
+        fromAddress1: ($("#addrFromAddress1") || {}).value,
+        fromAddress2: ($("#addrFromAddress2") || {}).value
+      };
+    };
+    const update = function (preview) {
+      ["#addrPostal", "#addrFromPostal"].forEach(function (sel) {
+        const el = $(sel);
+        if (!el) return;
+        const digits = digitsOf(el.value).slice(0, 7);
+        if (el.value !== digits) el.value = digits;
       });
-      el.addEventListener("change", function () { pushHistory(); });
+      writeAddressData(collect());
+      paintCanvas();
+      markSaved();
+      queueHistory();
+      if (preview && state.side !== "omote") {
+        switchSide("omote");
+        switchTab("address");
+      }
+    };
+    form.addEventListener("input", function (e) {
+      if (!e.target.matches("input, textarea")) return;
+      update(true);
     });
-    const postal = $("#addrPostal");
-    if (postal) {
-      postal.addEventListener("input", function () {
-        const digits = postal.value.replace(/\D/g, "").slice(0, 7);
-        if (postal.value !== digits) postal.value = digits;
-        const pf = postalFrame();
-        if (pf) { pf.value = digits; paintCanvas(); markSaved(); queueHistory(); }
-      });
-      postal.addEventListener("change", function () { pushHistory(); });
-    }
+    form.addEventListener("change", function (e) {
+      if (!e.target.matches("input, textarea")) return;
+      update(false);
+      pushHistory();
+    });
+    form.addEventListener("focusout", function () {
+      setTimeout(syncAddressForm, 0);
+    });
   }
 
   /* ---------------------------------------------------------
@@ -2121,7 +2234,7 @@
     const items = currentCard().items;
     for (let i = items.length - 1; i >= 0; i--) {
       const item = items[i];
-      if (item.hidden) continue;
+      if (item.hidden || item.locked) continue;
       const l = toLocal(item, p);
       if (Math.abs(l.x) <= item.w / 2 && Math.abs(l.y) <= item.h / 2) return item;
     }

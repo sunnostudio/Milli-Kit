@@ -88,13 +88,13 @@
     { id: "akubi", name: "あくび・でもんすぺーど", short: "あくび", color: "#5c1125", img: "../images/talents/akubi.webp" },
     { id: "koma", name: "小廻こま", short: "こま", color: "#d09559", img: "../images/talents/koma.webp" },
     { id: "raco", name: "音ノ瀬らこ", short: "らこ", color: "#cba60b", img: "../images/talents/rako.webp" },
-    { id: "yura", name: "結城ゆら", short: "ゆら", color: "#7f96bf", img: "../images/talents/yura.webp" },
-    { id: "nuhu", name: "縫辺ぬふ", short: "ぬふ", color: "#c6989a", img: "../images/talents/nuhu.webp" },
-    { id: "tsukuri", name: "津久里つくる", short: "つくる", color: "#a8a6ab", img: "../images/talents/tukuri.webp" },
-    { id: "rizu", name: "李図りず", short: "りず", color: "#617a7a", img: "../images/talents/rizu.webp" },
-    { id: "rei", name: "玲", short: "れい", color: "#7e97b1", img: "../images/talents/rei.webp" },
-    { id: "mahoro", name: "真幌", short: "まほろ", color: "#EF454A", img: "../images/talents/mahoro.webp" },
-    { id: "aoi", name: "葵", short: "あおい", color: "#7BC043", img: "../images/talents/aoi.webp" }
+    { id: "yura", name: "ゆらぎゆら", short: "ゆら", color: "#7f96bf", img: "../images/talents/yura.webp" },
+    { id: "nuhu", name: "虹深°ぬふ", short: "ぬふ", color: "#c6989a", img: "../images/talents/nuhu.webp" },
+    { id: "tsukuri", name: "眠雲ツクリ", short: "つくり", color: "#a8a6ab", img: "../images/talents/tukuri.webp" },
+    { id: "rizu", name: "雨夜リズ", short: "りず", color: "#617a7a", img: "../images/talents/rizu.webp" },
+    { id: "rei", name: "夕霧レイ", short: "レイ", color: "#7e97b1", img: "../images/talents/rei.webp" },
+    { id: "mahoro", name: "鹿乃まほろ", short: "まほろ", color: "#EF454A", img: "../images/talents/mahoro.webp" },
+    { id: "aoi", name: "海琳あおい", short: "あおい", color: "#7BC043", img: "../images/talents/aoi.webp" }
   ];
 
   /* ---------------------------------------------------------
@@ -189,6 +189,14 @@
     {
       id: "hagoita", name: "羽子板", color: "accent",
       svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 10 Q74 18 74 44 Q74 70 50 78 Q26 70 26 44 Q26 18 50 10 Z" fill="{c}"/><path d="M42 36 Q50 30 58 36 Q64 44 58 52 Q50 58 42 52 Q36 44 42 36 Z" fill="{w}"/><circle cx="46" cy="42" r="2" fill="{i}"/><circle cx="54" cy="42" r="2" fill="{i}"/><path d="M47 49 Q50 51 53 49" fill="none" stroke="{i}" stroke-width="1.6" stroke-linecap="round"/><path d="M50 78 V94" stroke="{i}" stroke-width="4" stroke-linecap="round"/><path d="M34 22 Q50 14 66 22" fill="none" stroke="{a}" stroke-width="3" opacity=".8"/></svg>`
+    },
+    {
+      id: "bny-logo", name: "Brand New Years", color: "accent",
+      src: "logos/brand-new-years.webp", logo: true, w: 268, h: 160
+    },
+    {
+      id: "milli-kit-logo", name: "Milli Kit", color: "accent",
+      src: "logos/milli-kit.webp", logo: true, w: 282, h: 75
     }
   ];
 
@@ -351,16 +359,19 @@
     const baseItems = function (opts) {
       const p = opts || {};
       return [
-        frame({ style: "postal", x: 64, y: 66, w: 248, h: 76, color: "ink", value: "1234567" }),
-        frame({ style: "stamp", x: 560, y: 58, w: 86, h: 106, color: "accent" }),
-        text({ text: "〒", x: 64, y: 150, w: 34, h: 26, font: "gothic", size: 14, color: "ink", autoColor: true, weight: 500 }),
-        text({ text: "お届け先", x: 104, y: 148, w: 200, h: 40, font: "mincho", size: 20, color: "ink", autoColor: true, letterSpacing: 2, weight: 600 }),
-        text({ id: "omote-to", text: "山田 太郎 様", x: 80, y: 220, w: 520, h: 86, font: "mincho", size: 34, color: "ink", autoColor: true, letterSpacing: 2, weight: 600 }),
-        text({ id: "omote-address", text: "東京都〇〇区〇〇 1-2-3\n〇〇マンション 101", x: 80, y: 330, w: 520, h: 130, font: "mincho", size: 19, color: "ink", autoColor: true, lineHeight: 1.8, weight: 500 }),
-        text({ text: "差出人", x: 380, y: 790, w: 90, h: 26, font: "gothic", size: 13, color: "muted", autoColor: true, letterSpacing: 2, weight: 500 }),
-        text({ id: "omote-from", text: "Milli Kit ファン", x: 380, y: 826, w: 250, h: 34, font: "mincho", size: 17, color: "ink", autoColor: true, weight: 500 }),
-        text({ id: "omote-from-address", text: "東京都〇〇区〇〇 4-5-6", x: 380, y: 866, w: 250, h: 56, font: "mincho", size: 13, color: "ink", autoColor: true, lineHeight: 1.6, weight: 500 }),
-        text({ text: "2027", x: 80, y: 930, w: 160, h: 36, font: "gothic", size: 18, color: "gold", autoColor: true, letterSpacing: 4, weight: 500 })
+        /* 郵便はがきの表面に合わせた固定レイアウト。
+           ここに含まれるアイテムは locked とし、ドラッグ・削除の対象外にする。 */
+        frame({ style: "stamp", x: 52, y: 58, w: 86, h: 106, color: "accent", locked: true }),
+        frame({ style: "postal", x: 376, y: 64, w: 248, h: 72, color: "ink", value: "1234567", locked: true }),
+        text({ text: "〒", x: 340, y: 76, w: 30, h: 36, font: "gothic", size: 19, color: "ink", autoColor: true, weight: 500, locked: true }),
+        text({ id: "omote-to", text: "山田 太郎 様", x: 566, y: 172, w: 108, h: 566, font: "mincho", size: 30, color: "ink", autoColor: true, vertical: true, align: "right", lineHeight: 1.55, weight: 600, locked: true }),
+        text({ id: "omote-address", text: "東京都〇〇区〇〇 1-2-3\n〇〇マンション 101", x: 346, y: 182, w: 196, h: 610, font: "mincho", size: 19, color: "ink", autoColor: true, vertical: true, align: "right", lineHeight: 1.7, weight: 500, locked: true }),
+        text({ text: "差出人", x: 54, y: 736, w: 120, h: 24, font: "gothic", size: 10, color: "muted", autoColor: true, letterSpacing: 3, weight: 600, locked: true }),
+        text({ id: "omote-from-postal", text: "〒000-0000", x: 54, y: 762, w: 286, h: 24, font: "gothic", size: 11.5, color: "ink", autoColor: true, letterSpacing: 1, weight: 500, locked: true }),
+        text({ id: "omote-from-address", text: "東京都〇〇区〇〇 4-5-6\n〇〇ビル 2F", x: 54, y: 790, w: 292, h: 58, font: "mincho", size: 12.5, color: "ink", autoColor: true, lineHeight: 1.7, weight: 500, locked: true }),
+        text({ id: "omote-from", text: "Milli Kit ファン", x: 54, y: 856, w: 292, h: 32, font: "mincho", size: 16, color: "ink", autoColor: true, weight: 600, locked: true }),
+        text({ text: "2027", x: 54, y: 922, w: 180, h: 30, font: "gothic", size: 15, color: "gold", autoColor: true, letterSpacing: 5, weight: 500, locked: true }),
+        wordmark({ text: "MILLI LETTER — BRAND NEW YEARS 2027", x: 54, y: 960, w: 300, h: 20, size: 8.5, color: "gold", letterSpacing: 1.5, locked: true })
       ];
     };
 
