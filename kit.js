@@ -30,18 +30,19 @@ const KIT_SERVICES = [
     pills: ["プロフィール画像", "ログイン不要", "PNG保存"]
   },
   {
-    id: "display",
-    title: "Milli Displayer",
-    tag: "推し活ツール #3（準備中）",
-    desc: "推し色の置き時計スマートディスプレイ。ホーム追加で毎日使える。",
-    href: "#",
-    cta: "準備中",
-    featured: false,
-    soon: true,
-    icon: "display",
-    thumb: "images/rogo/milli-kit-rogo.png",
-    logo: "images/icon/milli-kit-icon.png",
-    pills: ["置き時計", "常時点灯", "推し色"]
+    id: "nengajo",
+    title: "Milli Letter",
+    tag: "期間限定ツール #4 プレリリース",
+    desc: "推しと作る2027年の年賀状。和モダンのテンプレート、写真、スタンプ、QRコードでスマホだけで完成。",
+    href: "nengajo/",
+    cta: "開く",
+    featured: true,
+    limited: true,
+    badge: "期間限定",
+    icon: "nengajo",
+    thumb: "images/rogo/milli-letter-thumb.svg",
+    logo: "images/rogo/milli-letter-rogo.svg",
+    pills: ["年賀状", "PNG/PDF", "X/LINE共有"]
   },
   {
     id: "orbis",
@@ -294,17 +295,19 @@ function renderCards(list, grid){
   grid.innerHTML = "";
   list.forEach(s=>{
     const card = document.createElement("article");
-    card.className = "tool-card"+(s.featured?" featured":"")+(s.isNew?" is-new":"")+(s.soon?" is-soon":"");
+    card.className = "tool-card"+(s.featured?" featured":"")+(s.isNew?" is-new":"")+(s.soon?" is-soon":"")+(s.limited?" is-limited":"");
     const externalAttr = s.external ? `target="_blank" rel="noopener"` : "";
     const externalIcon = s.external ? `<svg width="12" height="12" aria-hidden="true"><use href="#icon-external"/></svg>` : `<svg width="14" height="14" aria-hidden="true"><use href="#icon-chevron"/></svg>`;
     var tag=getServiceField(s.id,"tag",s.tag);
     var desc=getServiceField(s.id,"desc",s.desc);
     var cta=getServiceField(s.id,"cta",s.cta);
     var pills=getServiceField(s.id,"pills",s.pills);
+    var badge=s.badge ? getServiceField(s.id,"badge",s.badge) : "";
     const actionHtml = s.soon
       ? `<span class="btn btn-ghost btn-disabled" aria-disabled="true">${escapeHtml(cta)}</span>`
       : `<a href="${s.href}" ${externalAttr} class="btn ${s.featured?"btn-primary":"btn-ghost"}">${escapeHtml(cta)} ${externalIcon}</a>`;
     card.innerHTML = `
+      ${badge ? `<span class="tool-badge">${escapeHtml(badge)}</span>` : ""}
       <div class="tool-head">
         <span class="tool-icon large" aria-hidden="true">${iconForService(s)}</span>
         <span>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Milli Letter 年賀状メーカー | Milli Kit</title>
+<meta name="description" content="推しとつくる、2027年の年賀状。オリジナルの和モダンテンプレート、スタンプ、背景パターン、推し画像、QRコードで、スマホだけで年賀状が作れます。ログイン不要・PNG/PDF保存・X/LINE共有対応。">
+<link rel="canonical" href="https://milli-kit.pages.dev/nengajo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Milli Kit">
+<meta property="og:title" content="Milli Letter 年賀状メーカー | Milli Kit">
+<meta property="og:description" content="推しとつくる、2027年の年賀状。和モダンのテンプレートとスタンプで、スマホだけで完成。PNG/PDF保存、X/LINE共有対応。">
+<meta property="og:url" content="https://milli-kit.pages.dev/nengajo/">
+<meta property="og:image" content="https://milli-kit.pages.dev/images/ogp-nengajo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Milli Letter 年賀状メーカー | Milli Kit">
+<meta name="twitter:description" content="推しとつくる、2027年の年賀状。和モダンのテンプレートとスタンプで、スマホだけで完成。">
+<meta name="twitter:image" content="https://milli-kit.pages.dev/images/ogp-nengajo.jpg">
+<meta name="theme-color" content="#b5382e">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../images/icon/apple-touch-icon.png" sizes="180x180">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nengajo.css">
+</head>
+<body>
+
+<header class="ng-head">
+  <a class="ng-back" href="../" aria-label="Milli Kit トップへ戻る">
+    <span aria-hidden="true">‹</span><span class="ng-back-label">Milli Kit</span>
+  </a>
+
+  <div class="ng-brand">
+    <img class="ng-brand-mark" src="../images/rogo/milli-letter-rogo.svg" alt="" width="44" height="44">
+    <div class="ng-brand-text">
+      <span class="ng-kicker">BRAND NEW YEARS 2027</span>
+      <h1>Milli Letter <small>年賀状メーカー</small></h1>
+    </div>
+  </div>
+
+  <div class="ng-head-actions">
+    <span class="ng-save-state" id="saveState" role="status">下書き保存済み</span>
+    <button type="button" class="ng-icon-btn" id="undoBtn" aria-label="元に戻す" title="元に戻す（Ctrl+Z）">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 7L4 12l5 5"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 12h9a6 6 0 0 1 6 6v1"/></svg>
+    </button>
+    <button type="button" class="ng-icon-btn" id="redoBtn" aria-label="やり直す" title="やり直す（Ctrl+Shift+Z）">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 7l5 5-5 5"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 12h-9a6 6 0 0 0-6 6v1"/></svg>
+    </button>
+    <button type="button" class="ng-btn ng-btn-ghost ng-head-hide-sm" id="headPdfBtn">PDF</button>
+    <button type="button" class="ng-btn ng-btn-ghost" id="headShareBtn">共有</button>
+    <button type="button" class="ng-btn ng-btn-primary" id="headSaveBtn">PNG保存</button>
+  </div>
+</header>
+
+<main class="ng-main">
+
+  <!-- ================= 左：素材 ================= -->
+  <aside class="ng-left" id="leftPanel" aria-label="素材パネル">
+    <div class="ng-tabs" role="tablist" aria-label="素材の種類">
+      <button type="button" class="ng-tab is-active" data-tab="templates" role="tab" aria-selected="true">テンプレ</button>
+      <button type="button" class="ng-tab" data-tab="background" role="tab" aria-selected="false">背景</button>
+      <button type="button" class="ng-tab" data-tab="stamps" role="tab" aria-selected="false">スタンプ</button>
+      <button type="button" class="ng-tab" data-tab="talent" role="tab" aria-selected="false">推し</button>
+      <button type="button" class="ng-tab" data-tab="text" role="tab" aria-selected="false">文字</button>
+      <button type="button" class="ng-tab" data-tab="image" role="tab" aria-selected="false">画像</button>
+      <button type="button" class="ng-tab" data-tab="qr" role="tab" aria-selected="false">QR</button>
+      <button type="button" class="ng-tab" data-tab="address" role="tab" aria-selected="false">宛名</button>
+    </div>
+
+    <div class="ng-panels">
+      <section class="ng-panel is-active" data-panel="templates">
+        <div class="ng-panel-head">
+          <h2>テンプレート</h2>
+          <span>選ぶだけでも整います</span>
+        </div>
+        <div class="ng-template-grid" id="templateGrid"></div>
+        <p class="ng-note">テンプレートを選ぶと、その面の内容が置き換わります。あとから自由に編集できます。</p>
+      </section>
+
+      <section class="ng-panel" data-panel="background">
+        <div class="ng-panel-head"><h2>背景</h2><span>柄と配色</span></div>
+        <h3 class="ng-subhead">柄</h3>
+        <div class="ng-pattern-grid" id="patternGrid"></div>
+        <h3 class="ng-subhead">配色</h3>
+        <div class="ng-palette-list" id="paletteList"></div>
+        <p class="ng-note">配色を変えると、背景と自動配色の文字・スタンプがまとめて変わります。</p>
+      </section>
+
+      <section class="ng-panel" data-panel="stamps">
+        <div class="ng-panel-head"><h2>スタンプ</h2><span>タップで追加</span></div>
+        <div class="ng-stamp-grid" id="stampGrid"></div>
+        <p class="ng-note">すべてこのツール用に描き起こしたオリジナルSVGです。</p>
+      </section>
+
+      <section class="ng-panel" data-panel="talent">
+        <div class="ng-panel-head"><h2>推しを入れる</h2><span>Milli Orbis タレントイメージ</span></div>
+        <div class="ng-talent-grid" id="talentGrid"></div>
+        <p class="ng-note">タレントイメージは Milli Orbis のものを使用しています（非公式）。追加後、円形や角丸のフレーム、拡大・位置調整ができます。</p>
+      </section>
+
+      <section class="ng-panel" data-panel="text">
+        <div class="ng-panel-head"><h2>文字</h2><span>プリセット＋自由入力</span></div>
+        <div class="ng-preset-list" id="textPresetList"></div>
+        <button type="button" class="ng-add-wide" id="addTextBtn">＋ 自由なテキストを追加</button>
+        <p class="ng-note">追加した文字は、右の設定パネルで縦書き・フォント・色・行間を変えられます。</p>
+      </section>
+
+      <section class="ng-panel" data-panel="image">
+        <div class="ng-panel-head"><h2>画像</h2><span>自分で用意した画像</span></div>
+        <button type="button" class="ng-upload" id="uploadBtn">
+          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L7 9m5-5l5 5"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <span>画像を選ぶ</span>
+          <small>JPG / PNG / WebP / SVG</small>
+        </button>
+        <p class="ng-note">画像はブラウザ内だけで処理され、サーバーには送信されません。フレーム・トリミング・回転に対応します。</p>
+      </section>
+
+      <section class="ng-panel" data-panel="qr">
+        <div class="ng-panel-head"><h2>QRコード</h2><span>URL・テキスト</span></div>
+        <label class="ng-field">
+          <span>QRに入れる内容</span>
+          <textarea id="qrInput" rows="3" maxlength="300" placeholder="https://x.com/your_id">https://milli-kit.pages.dev/nengajo/</textarea>
+        </label>
+        <button type="button" class="ng-add-wide" id="addQrBtn">＋ QRコードを追加</button>
+        <p class="ng-note">白背景と余白を確保して生成します。読み取りテストのうえ公開してください。</p>
+      </section>
+
+      <section class="ng-panel" data-panel="address">
+        <div class="ng-panel-head"><h2>宛名（表面）</h2><span>任意</span></div>
+        <p class="ng-address-lead" id="addressLead">表面の宛名を入力します。入力内容は端末内の下書きにのみ保存され、サーバーには送信されません。</p>
+        <div class="ng-address-form" id="addressForm">
+          <label class="ng-field"><span>郵便番号</span><input type="text" id="addrPostal" inputmode="numeric" maxlength="7" placeholder="1234567"></label>
+          <label class="ng-field"><span>お届け先</span><input type="text" id="addrTo" maxlength="40" placeholder="山田 太郎 様"></label>
+          <label class="ng-field"><span>住所</span><textarea id="addrAddress" rows="3" maxlength="120" placeholder="東京都〇〇区〇〇 1-2-3&#10;〇〇マンション 101"></textarea></label>
+          <label class="ng-field"><span>差出人</span><input type="text" id="addrFrom" maxlength="40" placeholder="Milli Kit ファン"></label>
+          <label class="ng-field"><span>差出人住所</span><textarea id="addrFromAddress" rows="2" maxlength="100" placeholder="東京都〇〇区〇〇 4-5-6"></textarea></label>
+        </div>
+        <button type="button" class="ng-add-wide" id="switchOmoteBtn">表面を開いて入力する</button>
+        <p class="ng-note">宛名面は作らなくても大丈夫です。本名・住所などの個人情報の扱いに注意してください。</p>
+      </section>
+    </div>
+  </aside>
+
+  <!-- ================= 中央：キャンバス ================= -->
+  <section class="ng-stage-wrap" aria-label="年賀状キャンバス">
+    <div class="ng-stage-head">
+      <div class="ng-side-switch" role="tablist" aria-label="面の切り替え">
+        <button type="button" class="is-active" data-side="ura" role="tab" aria-selected="true">裏面 <small>メッセージ</small></button>
+        <button type="button" data-side="omote" role="tab" aria-selected="false">表面 <small>宛名</small></button>
+      </div>
+      <div class="ng-stage-tools">
+        <button type="button" class="ng-mini-btn" id="zoomOutBtn" aria-label="縮小">−</button>
+        <span class="ng-zoom" id="zoomLabel">100%</span>
+        <button type="button" class="ng-mini-btn" id="zoomInBtn" aria-label="拡大">＋</button>
+        <button type="button" class="ng-chip is-active" id="guideBtn" aria-pressed="true">ガイド</button>
+      </div>
+    </div>
+
+    <div class="ng-canvas-shell" id="canvasShell">
+      <div class="ng-canvas-inner" id="canvasInner">
+        <canvas id="ngCanvas" width="700" height="1036" aria-label="年賀状の編集キャンバス"></canvas>
+        <span class="ng-canvas-badge" id="canvasBadge">裏面</span>
+        <span class="ng-canvas-size">100 × 148 mm</span>
+      </div>
+    </div>
+
+    <div class="ng-stage-foot">
+      <div class="ng-quick-actions">
+        <button type="button" data-quick="text">＋文字</button>
+        <button type="button" data-quick="stamp">＋スタンプ</button>
+        <button type="button" data-quick="talent">＋推し</button>
+        <button type="button" data-quick="image">＋画像</button>
+      </div>
+      <span class="ng-gesture-hint">ドラッグで移動 / 四隅でサイズ / 上で回転</span>
+    </div>
+
+    <div class="ng-layers" id="layerPanel" aria-label="レイヤー">
+      <div class="ng-layers-head">
+        <h2>レイヤー</h2>
+        <span id="layerCount">0</span>
+      </div>
+      <div class="ng-layer-list" id="layerList"></div>
+    </div>
+  </section>
+
+  <!-- ================= 右：設定 ================= -->
+  <aside class="ng-right" id="rightPanel" aria-label="設定パネル">
+    <div class="ng-props-head">
+      <div>
+        <h2>設定</h2>
+        <span id="selType">アイテムを選択</span>
+      </div>
+      <button type="button" class="ng-sheet-close" id="sheetCloseBtn" aria-label="設定を閉じる">×</button>
+    </div>
+    <div class="ng-props-body" id="propsBody"></div>
+
+    <div class="ng-export">
+      <h3>書き出し</h3>
+      <div class="ng-export-grid">
+        <button type="button" class="ng-btn ng-btn-primary" id="savePngBtn">PNG（印刷用）</button>
+        <button type="button" class="ng-btn" id="saveSharePngBtn">PNG（共有用）</button>
+        <button type="button" class="ng-btn" id="savePdfBtn">PDF（両面）</button>
+        <button type="button" class="ng-btn" id="shareBtn">共有</button>
+        <button type="button" class="ng-btn ng-btn-ghost ng-span-2" id="xBtn">Xで投稿する</button>
+      </div>
+      <p class="ng-export-note">画像はサーバーに送信されません。Xに投稿するときは、保存したPNGを添付してください。</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="ng-foot">
+  <p>Milli Letter 年賀状メーカーは、ファンが運営する非公式ツールです。ミリプロ公式とは一切関係ありません。</p>
+  <p>タレントイメージは Milli Orbis のものを使用しています（非公式）。公式素材の配布・公式との誤認を目的とするものではありません。</p>
+  <p><a href="../legal.html">利用規約</a>・<a href="../privacy.html">プライバシーポリシー</a> ／ 期間限定：2026年12月〜2027年1月</p>
+</footer>
+
+<div class="ng-sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+<div class="ng-modal" id="exportModal" hidden>
+  <div class="ng-modal-card" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <button type="button" class="ng-modal-close" id="exportCloseBtn" aria-label="閉じる">×</button>
+    <p class="ng-modal-kicker">EXPORT</p>
+    <h2 id="exportTitle">書き出し</h2>
+    <p class="ng-modal-sub">現在の面：<strong id="exportSide">裏面</strong></p>
+    <div class="ng-export-grid">
+      <button type="button" class="ng-btn ng-btn-primary" id="modalSavePng">PNG（印刷用）</button>
+      <button type="button" class="ng-btn" id="modalSaveSharePng">PNG（共有用）</button>
+      <button type="button" class="ng-btn" id="modalSaveBoth">両面PNG</button>
+      <button type="button" class="ng-btn" id="modalSavePdf">PDF（両面）</button>
+      <button type="button" class="ng-btn" id="modalShare">共有</button>
+      <button type="button" class="ng-btn ng-btn-ghost" id="modalX">Xで投稿</button>
+    </div>
+    <p class="ng-modal-note">PNG（印刷用）は 1378 × 2039px / 350dpi 目安。PDFは画像を埋め込む軽量形式です。</p>
+  </div>
+</div>
+
+<div id="toast" class="ng-toast" role="status" aria-live="polite"></div>
+<input type="file" id="imageInput" accept="image/*" hidden>
+
+<script src="qr.js"></script>
+<script src="data.js"></script>
+<script src="nengajo.js"></script>
+<script src="../sw-register.js"></script>
+</body>
+</html>
