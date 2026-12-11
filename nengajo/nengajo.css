@@ -762,6 +762,11 @@ img{max-width:100%}
   .ng-stamp-btn img{height:46px}
 }
 
+@media (max-width:420px){
+  .ng-tabs{flex-wrap:wrap;overflow-x:visible;gap:4px;padding:8px 10px}
+  .ng-tab{flex:1 1 calc(25% - 3px);padding:8px 2px;font-size:10px;text-align:center}
+}
+
 @media (max-width:360px){
   .ng-head-actions{gap:4px}
   .ng-head-actions .ng-btn{padding:6px 7px;font-size:9.5px}
