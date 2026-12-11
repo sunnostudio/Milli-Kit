@@ -2,7 +2,7 @@
 // 段階拡張前提：プリキャッシュ一覧とバージョンのみ管理。外部オリジンには触らない。
 "use strict";
 
-const CACHE = "milli-kit-v18";
+const CACHE = "milli-kit-v19";
 const PRECACHE = [
   "/",
   "/profile/",
