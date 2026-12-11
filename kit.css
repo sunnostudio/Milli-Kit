@@ -489,9 +489,12 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
 /* Cursor custom */
 html.cursor-custom{cursor:auto}
 html.cursor-custom *{cursor:inherit}
+/* The desktop nav needs the full 1120px shell; switch to the drawer before it wraps. */
+@media (max-width: 1049px){
+  #kitHeader.has-drawer .kit-nav{display:none}
+  #kitHeader.has-drawer .hamburger{display:flex}
+}
 @media (max-width: 880px){
-  .kit-nav{display:none}
-  .hamburger{display:flex}
   .hero{grid-template-columns:1fr;gap:18px;padding-top:28px}
   .hero-preview{height:300px}
   .launcher-grid{grid-template-columns:1fr}
@@ -521,4 +524,183 @@ html.cursor-custom *{cursor:inherit}
   .header-inner{padding:10px 12px;gap:8px}
   .header-actions{gap:5px}
   .cursor-wrap{display:none}
+}
+
+/* ===== 2027 New Year seasonal layer — remove after 2027-01-31 ===== */
+.season-newyear{
+  --ny-red:#c8463c;
+  --ny-red-deep:#a9362e;
+  --ny-gold:#d5a42a;
+  --ny-gold-soft:#f6e4b0;
+  --ny-cream:#fffaf1;
+  --bg:#fdf8f1;
+  --bg-soft:#fffdf8;
+}
+.season-newyear::before{
+  background:
+    radial-gradient(780px 520px at 88% -10%, #ffe6ad 0%, rgba(255,230,173,0) 62%),
+    radial-gradient(640px 460px at 6% -4%, #ffe1d8 0%, rgba(255,225,216,0) 58%),
+    radial-gradient(560px 380px at 78% 100%, #fff3c9 0%, transparent 62%),
+    linear-gradient(180deg,#fffaf2 0%,#fdfbff 55%,#f8f2ff 100%);
+}
+.season-newyear::after{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c8463c' stroke-width='1' stroke-opacity='.06'%3E%3Cpath d='M32 0 64 16 64 48 32 64 0 48 0 16Z'/%3E%3Cpath d='M32 0v64M0 16l64 32M0 48l64-32'/%3E%3Cpath d='M32 16l16 8v16l-16 8-16-8V24Z'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 14% 22%, rgba(200,70,60,.32) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 16%, rgba(213,164,42,.42) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 18% 88%, rgba(155,133,255,.30) 0 2px, transparent 3px);
+  background-size:64px 64px, auto, auto, auto;
+  background-repeat:repeat, no-repeat, no-repeat, no-repeat;
+  opacity:.9;
+}
+
+/* seasonal frame + nav */
+.season-newyear #kitHeader{
+  background:rgba(255,252,247,.97);
+  border-bottom-color:rgba(213,164,42,.28);
+}
+.season-newyear #kitHeader::before{
+  content:"";
+  position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#c8463c 0%,#d5a42a 48%,#c8463c 100%);
+}
+.season-newyear .kit-nav a.nav-limited,
+.season-newyear .mobile-nav a.nav-limited{
+  color:var(--ny-red-deep);
+  background:#fff2e6;
+  border-color:rgba(200,70,60,.18);
+}
+.season-newyear .kit-nav a.nav-limited:hover{background:#ffe7d7;color:var(--ny-red-deep)}
+
+/* hero */
+.season-newyear .hero{padding-top:34px}
+.season-newyear .hero-inner,
+.season-newyear .hero-preview{position:relative;z-index:1}
+.hero-newyear{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.season-newyear .hero-newyear{display:block}
+.ny-sun{
+  position:absolute;right:7%;top:-44px;width:330px;height:330px;border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#fff4c8 0%,#f9d87b 32%,#eeb54b 58%,#dc8f32 78%,#d37b2c 100%);
+  opacity:.22;
+  box-shadow:0 0 90px rgba(238,180,74,.22);
+}
+.ny-sun::before{
+  content:"";position:absolute;inset:-20px;border-radius:50%;
+  border:1px solid rgba(213,164,42,.22);
+}
+.ny-sun::after{
+  content:"";position:absolute;inset:-46px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(213,164,42,.16) 0deg 1deg,transparent 1deg 18deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 57%,#000 58%);
+  mask:radial-gradient(circle,transparent 0 57%,#000 58%);
+  opacity:.55;
+}
+.ny-plum{position:absolute;display:block;color:var(--ny-red);opacity:.5}
+.ny-plum-a{left:1.5%;top:4%;width:30px;height:30px;transform:rotate(-14deg)}
+.ny-plum-b{right:4%;top:10%;width:20px;height:20px;color:#e58a80;opacity:.58;transform:rotate(18deg)}
+.ny-plum-c{left:46%;bottom:2%;width:16px;height:16px;color:var(--ny-gold);opacity:.56;transform:rotate(8deg)}
+.ny-kicker{display:none;align-items:center;gap:8px;margin-bottom:10px}
+.season-newyear .ny-kicker{display:flex}
+.ny-seal{
+  display:inline-grid;place-items:center;
+  height:26px;padding:0 7px 1px;border-radius:4px;
+  background:linear-gradient(145deg,#c8463c,#a9362e);
+  color:#fff8ec;font-family:var(--font-display);font-size:10px;font-weight:800;
+  letter-spacing:.08em;line-height:1;
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 2px 0 rgba(150,40,30,.16);
+}
+.ny-kicker-text{
+  font-size:9px;font-weight:800;letter-spacing:.18em;
+  color:var(--ny-red-deep);white-space:nowrap;
+}
+.ny-kicker::after{
+  content:"";height:1px;flex:1;max-width:72px;
+  background:linear-gradient(90deg,rgba(213,164,42,.55),transparent);
+}
+.season-newyear .hero-eyebrow{
+  background:linear-gradient(135deg,#fff 0%,#f7f1ff 100%);
+}
+.season-newyear .hero-actions .btn-ghost[href="#limited"]{
+  background:#fff9f0;
+  border-color:rgba(200,70,60,.24);
+  color:var(--ny-red-deep);
+  box-shadow:0 2px 8px rgba(180,90,50,.06);
+}
+.season-newyear .hero-actions .btn-ghost[href="#limited"]:hover{
+  background:#fff1e2;
+  border-color:rgba(200,70,60,.38);
+}
+
+/* limited feature */
+.season-newyear .limited-card{
+  background:
+    radial-gradient(420px 260px at 100% 0%,rgba(213,164,42,.20),transparent 68%),
+    radial-gradient(380px 240px at 0% 100%,rgba(200,70,60,.11),transparent 70%),
+    linear-gradient(135deg,#fffdf8 0%,#fff7ec 54%,#fdf0e6 100%);
+  border-color:rgba(200,70,60,.16);
+  box-shadow:0 18px 50px rgba(120,70,40,.11);
+}
+.season-newyear .limited-media::before{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d5a42a' stroke-width='1' stroke-opacity='.13'%3E%3Cpath d='M32 0 64 16 64 48 32 64 0 48 0 16Z'/%3E%3Cpath d='M32 0v64M0 16l64 32M0 48l64-32'/%3E%3Cpath d='M32 16l16 8v16l-16 8-16-8V24Z'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(145deg,rgba(213,164,42,.18),rgba(200,70,60,.12) 55%,rgba(155,133,255,.08));
+  background-size:48px 48px, auto;
+}
+.season-newyear .limited-badge{
+  background:linear-gradient(135deg,#a9362e 0%,#c8463c 100%);
+  box-shadow:0 5px 14px rgba(168,58,45,.22);
+}
+.season-newyear .limited-kicker{color:var(--ny-red-deep)}
+.season-newyear .limited-actions .btn-primary{
+  background:linear-gradient(135deg,#a9362e 0%,#c8463c 78%,#d5a42a 100%);
+  box-shadow:0 8px 20px rgba(168,58,45,.22);
+}
+.season-newyear .limited-actions .btn-primary:hover{
+  box-shadow:0 12px 28px rgba(168,58,45,.29);
+}
+.season-newyear .limited-copy{position:relative}
+.limited-stamp{
+  position:absolute;top:20px;right:22px;
+  width:38px;height:38px;display:none;place-items:center;
+  border:1.5px solid rgba(200,70,60,.55);border-radius:5px;
+  color:var(--ny-red-deep);
+  font-family:var(--font-display);font-size:10px;font-weight:800;
+  line-height:1.05;letter-spacing:.05em;
+  writing-mode:vertical-rl;text-orientation:upright;
+  transform:rotate(3deg);opacity:.75;
+}
+.season-newyear .limited-stamp{display:grid}
+
+/* footer */
+.season-newyear .kit-footer{border-top:1px solid rgba(213,164,42,.22)}
+.ny-footer-mark{
+  display:none;align-items:center;justify-content:center;gap:9px;
+  margin-bottom:10px;color:var(--ny-gold);
+}
+.season-newyear .ny-footer-mark{display:flex}
+.ny-footer-mark span{
+  display:block;width:44px;height:1px;
+  background:linear-gradient(90deg,transparent,currentColor);
+}
+.ny-footer-mark span:last-child{background:linear-gradient(90deg,currentColor,transparent)}
+.ny-footer-mark svg{opacity:.8}
+
+@media (max-width:1049px){
+  .season-newyear .limited-stamp{display:none}
+}
+@media (max-width:880px){
+  .season-newyear .hero{padding-top:26px}
+  .ny-sun{right:-48px;top:-34px;width:260px;height:260px;opacity:.17}
+  .ny-sun::before,.ny-sun::after{display:none}
+  .ny-plum-a{left:0;top:3%;width:24px;height:24px}
+  .ny-plum-b{right:2%;top:7%;width:16px;height:16px}
+  .ny-plum-c{display:none}
+  .ny-kicker{margin-bottom:8px}
+}
+@media (max-width:560px){
+  .season-newyear .hero{padding-top:24px}
+  .ny-sun{right:-82px;top:-46px;width:230px;height:230px;opacity:.14}
+  .ny-seal{height:24px;padding:0 6px;font-size:9px}
+  .ny-kicker-text{font-size:8.5px;letter-spacing:.14em}
 }
